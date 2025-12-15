@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>World Bites — Street Food Finder</title>
+
+  <!-- Bootstrap CSS -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  />
+
+  <!-- AOS CSS -->
+  <link
+    href="https://unpkg.com/aos@next/dist/aos.css"
+    rel="stylesheet"
+  />
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+    <div class="container-lg">
+      <a class="navbar-brand d-flex align-items-center" href="#">
+        <span class="brand-badge">WB</span>
+        <span class="ms-2">World Bites</span>
+      </a>
+    </div>
+  </nav>
+
+  <!-- MAIN -->
+  <main class="main-wrapper">
+    <div class="container-lg">
+      <!-- HERO + SEARCH -->
+      <section class="hero row align-items-center g-4" data-aos="fade-up">
+        <div class="col-lg-6">
+          <h1 class="display-6 mb-3">Find your next street‑food recipe</h1>
+          <p class="text-muted mb-4">
+            Type a dish or ingredient (for example:
+            <strong>breakfast</strong>, <strong>chicken</strong>,
+            <strong>pasta</strong>) and explore recipes instantly.
+          </p>
+
+          <!-- Quick chips -->
+          <div class="mb-3">
+            <button class="chip" data-query="breakfast">Breakfast</button>
+            <button class="chip" data-query="chicken">Chicken</button>
+            <button class="chip" data-query="pasta">Pasta</button>
+            <button class="chip" data-query="vegetarian">Vegetarian</button>
+            <button class="chip" data-query="dessert">Dessert</button>
+          </div>
+
+          <!-- Search bar -->
+          <div class="input-group mb-2" style="max-width: 640px;">
+            <input
+              id="searchInput"
+              type="text"
+              class="form-control form-control-lg"
+              placeholder="Search by dish or ingredient…"
+            />
+            <button id="searchBtn" class="btn btn-primary btn-lg">
+              Search
+            </button>
+          </div>
+          <p class="small text-muted">Tip: Press Enter to search.</p>
+        </div>
+
+        <div class="col-lg-6 text-center">
+          <img
+            src="hero-food.jpg"
+            alt="World street food collage"
+            class="img-fluid hero-image shadow-lg rounded-4"
+          />
+        </div>
+      </section>
+
+      <!-- FEATURED COUNTRIES -->
+      <section id="featured-areas" class="mt-4" data-aos="fade-up">
+        <h2 class="h5 mb-3">Explore by country</h2>
+        <div class="row g-3">
+          <!-- India -->
+          <div class="col-6 col-md-3">
+            <div class="card country-card" data-area="Indian">
+              <img src="vada-pav.jpg" class="card-img-top"
+                   alt="Indian street food" />
+              <div class="card-body">
+                <h5 class="card-title mb-1">India</h5>
+                <p class="card-text small text-muted mb-0">
+                  Spicy chaats & curries
+                </p>
+              </div>
+            </div>
+          </div>
+          <!-- Italy (using tteokbokki photo just as placeholder image) -->
+          <div class="col-6 col-md-3">
+            <div class="card country-card" data-area="Italian">
+              <img src="tteokbokki.jpg" class="card-img-top"
+                   alt="Italian food" />
+              <div class="card-body">
+                <h5 class="card-title mb-1">Italy</h5>
+                <p class="card-text small text-muted mb-0">
+                  Pasta, pizza & more
+                </p>
+              </div>
+            </div>
+          </div>
+          <!-- Japan -->
+          <div class="col-6 col-md-3">
+            <div class="card country-card" data-area="Japanese">
+              <img src="takoyaki.jpg" class="card-img-top"
+                   alt="Japanese food" />
+              <div class="card-body">
+                <h5 class="card-title mb-1">Japan</h5>
+                <p class="card-text small text-muted mb-0">
+                  Ramen & sushi vibes
+                </p>
+              </div>
+            </div>
+          </div>
+          <!-- Mexico -->
+          <div class="col-6 col-md-3">
+            <div class="card country-card" data-area="Mexican">
+              <img src="tacos.jpg" class="card-img-top"
+                   alt="Mexican food" />
+              <div class="card-body">
+                <h5 class="card-title mb-1">Mexico</h5>
+                <p class="card-text small text-muted mb-0">
+                  Tacos & street snacks
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Kazakhstan (TheMealDB does NOT have this area, so will not work) -->
+          <div class="col-6 col-md-3">
+            <div class="card country-card" data-area="Kazakh">
+              <img src="tteokbokki.jpg" class="card-img-top"
+                   alt="Kazakh street food" />
+              <div class="card-body">
+                <h5 class="card-title mb-1">Kazakhstan</h5>
+                <p class="card-text small text-muted mb-0">
+                  Local comfort food
+                </p>
+              </div>
+            </div>
+          </div>
+          <!-- USA (TheMealDB uses 'American') -->
+          <div class="col-6 col-md-3">
+            <div class="card country-card" data-area="American">
+              <img src="hot-dog.jpg" class="card-img-top"
+                   alt="American food" />
+              <div class="card-body">
+                <h5 class="card-title mb-1">USA</h5>
+                <p class="card-text small text-muted mb-0">
+                  Chicago pizza, ham and cheese
+                </p>
+              </div>
+            </div>
+          </div>
+          <!-- China (TheMealDB uses 'Chinese') -->
+          <div class="col-6 col-md-3">
+            <div class="card country-card" data-area="Chinese">
+              <img src="baozi.jpg" class="card-img-top"
+                   alt="Chinese food" />
+              <div class="card-body">
+                <h5 class="card-title mb-1">China</h5>
+                <p class="card-text small text-muted mb-0">
+                  Bao, noodles & dim sum
+                </p>
+              </div>
+            </div>
+          </div>
+          <!-- Thailand (TheMealDB uses 'Thai') -->
+          <div class="col-6 col-md-3">
+            <div class="card country-card" data-area="Thai">
+              <img src="pad-thai.jpg" class="card-img-top"
+                   alt="Thai food" />
+              <div class="card-body">
+                <h5 class="card-title mb-1">Thailand</h5>
+                <p class="card-text small text-muted mb-0">
+                  Pad Thai & street snacks
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- RESULTS -->
+      <section id="results-section" class="mt-5" data-aos="fade-up">
+        <h2 class="h5 mb-3">Search results</h2>
+        <div id="results" class="row g-3"></div>
+      </section>
+
+      <!-- HOW IT WORKS -->
+      <section id="how-it-works" class="mt-5" data-aos="fade-up">
+        <h2 class="h5 mb-3">How it works</h2>
+        <div class="row g-3">
+          <div class="col-md-4">
+            <div class="hiw p-3">
+              <h3 class="h6 mb-1">1. Search</h3>
+              <p class="small text-muted mb-0">
+                Type a keyword like “ramen”, “breakfast” or “chicken”.
+              </p>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="hiw p-3">
+              <h3 class="h6 mb-1">2. Explore cards</h3>
+              <p class="small text-muted mb-0">
+                Scroll through cards with image, area and category.
+              </p>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="hiw p-3">
+              <h3 class="h6 mb-1">3. View recipe</h3>
+              <p class="small text-muted mb-0">
+                Open the full recipe in a new tab and start cooking.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container text-center">
+      <small class="text-muted">
+        © 2025 World Bites · Frontend demo by Akash Kundu
+      </small>
+    </div>
+  </footer>
+
+  <!-- SCRIPTS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
